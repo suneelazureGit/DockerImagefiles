@@ -1,0 +1,585 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "American Express - Official Landing Page";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <!-- Use Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+            :root {
+                --amex-blue: #006FCF;
+                --amex-dark-blue: #00175A;
+                --amex-gray: #F4F5F7;
+                --amex-gold: #C5A059;
+                --amex-text: #222222;
+            }
+
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+                color: var(--amex-text);
+                background-color: #FFFFFF;
+            }
+
+            .amex-nav {
+                background-color: #FFFFFF;
+                border-bottom: 1px solid #E5E5E5;
+                z-index: 1000;
+            }
+
+            .amex-logo {
+                background-color: var(--amex-blue);
+                color: #FFFFFF;
+                font-weight: 800;
+                letter-spacing: 1.5px;
+                padding: 6px 14px;
+                font-size: 1.1rem;
+                display: inline-block;
+                text-transform: uppercase;
+            }
+
+            .hero-section {
+                background: linear-gradient(135deg, #00175A 0%, #004B93 100%);
+                color: #FFFFFF;
+                padding: 80px 0;
+                position: relative;
+                overflow: hidden;
+            }
+
+            /* Adjusted z-index and stability for the images newupdates testing in release-p */
+            .hero-card-img {
+                max-width: 100%;
+                height: auto;
+                border-radius: 12px;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+                transform: rotate(-3deg);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                position: relative;
+                z-index: 10; /* Ensure it floats above gradient */
+                background-color: var(--amex-dark-blue); /* Solid bg fallback */
+                border: 1px solid rgba(255,255,255,0.1);
+            }
+
+                .hero-card-img:hover {
+                    transform: rotate(0deg) scale(1.02);
+                    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+                }
+
+            .filter-dropdown-container {
+                background: #FFFFFF;
+                border-radius: 12px;
+                padding: 24px;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+                margin-top: -40px;
+                position: relative;
+                z-index: 20;
+            }
+
+            .card-detail-box {
+                border: 1px solid #E2E8F0;
+                border-radius: 12px;
+                padding: 24px;
+                height: 100%;
+                background-color: #FFFFFF;
+                transition: all 0.3s ease;
+                position: relative;
+                z-index: 5;
+            }
+
+                .card-detail-box:hover {
+                    border-color: var(--amex-blue);
+                    box-shadow: 0 10px 25px rgba(0,111,207,0.12);
+                    transform: translateY(-5px);
+                }
+
+            .perk-badge {
+                background-color: #EBF5FF;
+                color: var(--amex-blue);
+                font-weight: 600;
+                font-size: 0.85rem;
+                padding: 6px 12px;
+                border-radius: 20px;
+            }
+
+            .btn-amex-primary {
+                background-color: var(--amex-blue);
+                color: #FFFFFF;
+                font-weight: 600;
+                padding: 10px 24px;
+                border-radius: 4px;
+                border: none;
+                transition: background-color 0.2s ease;
+            }
+
+                .btn-amex-primary:hover {
+                    background-color: #0056A3;
+                    color: #FFFFFF;
+                }
+
+            .feature-icon-circle {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background-color: #EBF5FF;
+                color: var(--amex-blue);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.4rem;
+                margin-bottom: 16px;
+            }
+
+            footer {
+                background-color: var(--amex-dark-blue);
+                color: #A0AABF;
+                font-size: 0.85rem;
+                padding: 40px 0 20px 0;
+                position: relative;
+                z-index: 5;
+            }
+
+                footer a {
+                    color: #FFFFFF;
+                    text-decoration: none;
+                }
+
+                    footer a:hover {
+                        text-decoration: underline;
+                    }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="amex-nav sticky-top">
+        <div class="container d-flex align-items-center justify-content-between py-3">
+            <div class="d-flex align-items-center gap-4">
+                <a href="#" class="text-decoration-none">
+                    <span class="amex-logo">American Express</span>
+                </a>
+                <nav class="d-none d-lg-flex gap-4 text-secondary fw-semibold">
+                    <a href="#card-finder" class="text-decoration-none text-dark">Find My Card</a>
+                    <a href="#cards-catalog" class="text-decoration-none text-dark">Explore All</a>
+                    <a href="#benefits" class="text-decoration-none text-dark">Rewards</a>
+                    <a href="#support" class="text-decoration-none text-dark">Support</a>
+                </nav>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <a href="#" class="btn btn-outline-secondary btn-sm px-3 d-none d-sm-inline-block">Log In</a>
+                <a href="#card-finder" class="btn btn-amex-primary btn-sm px-3">Apply Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main role="main">
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center gy-5">
+                    <div class="col-lg-6">
+                        <span class="badge bg-warning text-dark mb-3 px-3 py-2 fs-6 fw-bold">Exclusive Membership Offer</span>
+                        <h1 class="display-4 fw-bold mb-3 text-white">Find the Card Designed for Your Lifestyle.</h1>
+                        <p class="lead mb-4 text-light opacity-90">
+                            From premium travel rewards and lounge access to everyday dining multipliers and flexible cash back. Compare American Express cards and apply with confidence.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#card-finder" class="btn btn-light btn-lg text-primary fw-bold px-4">Find My Card</a>
+                            <a href="#cards-catalog" class="btn btn-outline-light btn-lg px-4">Explore All Cards</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <!-- confirmed file path for the hero image and include image quality -->
+                        <img src="image_generation_content/3739658105755018611" alt="Amex Platinum Card Preview" class="hero-card-img mb-3" style="max-width: 460px;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Card Finder Dropdown Section -->
+        <section id="card-finder" class="container">
+            <div class="filter-dropdown-container">
+                <div class="row align-items-center gy-3">
+                    <div class="col-md-4">
+                        <label for="categorySelect" class="form-label fw-bold text-dark mb-1">Select Primary Need</label>
+                        <select id="categorySelect" class="form-select form-select-lg">
+                            <option value="all">Show All Categories</option>
+                            <option value="travel">Global Travel & Lounges</option>
+                            <option value="dining">Dining & Groceries</option>
+                            <option value="everyday">Everyday Eco-Friendly</option>
+                            <option value="tech">Tech & Streaming</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="feeSelect" class="form-label fw-bold text-dark mb-1">Annual Fee Tier</label>
+                        <select id="feeSelect" class="form-select form-select-lg">
+                            <option value="all">Show All Fees</option>
+                            <option value="mid">Mid Tier ($150 - $325)</option>
+                            <option value="high">Premium ($695)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 text-md-end pt-md-4">
+                        <button class="btn btn-amex-primary btn-lg w-100" onclick="filterCards()">
+                            <i class="bi bi-search me-1"></i> Filter Cards
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cards Catalog Section -->
+        <section id="cards-catalog" class="py-5">
+            <div class="container py-4">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">Explore Our Iconic Card Portfolio</h2>
+                    <p class="text-muted">Compare annual fees, rewards structures, and unique travel privileges.</p>
+                </div>
+
+                <div class="row g-4" id="cardsGrid">
+
+                    <!-- Card 1: Platinum (matches hero image) -->
+                    <div class="col-md-6 col-lg-3 card-item" data-category="travel" data-fee="high">
+                        <div class="card-detail-box d-flex flex-column">
+                            <img src="image_generation_content/3739658105755018611" alt="Platinum Card" class="img-fluid rounded-3 mb-3 shadow-sm">
+                            <span class="perk-badge me-auto mb-2">Luxury Travel</span>
+                            <h4 class="fw-bold mb-1">The Platinum Card®</h4>
+                            <p class="text-muted small mb-3">Annual Fee: <strong>$695</strong></p>
+
+                            <hr />
+                            <div class="mb-3 flex-grow-1 small">
+                                <p class="mb-2"><strong>Welcome Offer:</strong> Earn 80,000 Membership Rewards® points.</p>
+                                <ul class="text-muted ps-3 mb-0">
+                                    <li>5X points on flights booked directly</li>
+                                    <li>$200 Hotel Credit annually</li>
+                                    <li>Global Lounge Collection</li>
+                                </ul>
+                            </div>
+                            <button class="btn btn-amex-primary w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#cardModal1">View Full Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Gold -->
+                    <div class="col-md-6 col-lg-3 card-item" data-category="dining" data-fee="mid">
+                        <div class="card-detail-box d-flex flex-column">
+                            <img src="image_generation_content/894957375252627428" alt="Gold Card" class="img-fluid rounded-3 mb-3 shadow-sm">
+                            <span class="perk-badge me-auto mb-2" style="background-color: #FFF3CD; color: #856404;">Dining & Food</span>
+                            <h4 class="fw-bold mb-1">Amex® Gold Card</h4>
+                            <p class="text-muted small mb-3">Annual Fee: <strong>$325</strong></p>
+
+                            <hr />
+                            <div class="mb-3 flex-grow-1 small">
+                                <p class="mb-2"><strong>Welcome Offer:</strong> Earn 60,000 Membership Rewards® points.</p>
+                                <ul class="text-muted ps-3 mb-0">
+                                    <li>4X points at Restaurants worldwide</li>
+                                    <li>4X points at U.S. Supermarkets</li>
+                                    <li>$120 Dining Credit annually</li>
+                                </ul>
+                            </div>
+                            <button class="btn btn-amex-primary w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#cardModal2">View Full Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Cobalt -->
+                    <div class="col-md-6 col-lg-3 card-item" data-category="tech" data-fee="mid">
+                        <div class="card-detail-box d-flex flex-column">
+                            <img src="image_generation_content/11425821125114688837" alt="Cobalt Card" class="img-fluid rounded-3 mb-3 shadow-sm">
+                            <span class="perk-badge me-auto mb-2" style="background-color: #D1ECF1; color: #0C5460;">Tech & Local</span>
+                            <h4 class="fw-bold mb-1">Amex Cobalt® Card</h4>
+                            <p class="text-muted small mb-3">Annual Fee: <strong>$155</strong></p>
+
+                            <hr />
+                            <div class="mb-3 flex-grow-1 small">
+                                <p class="mb-2"><strong>Welcome Offer:</strong> Earn 15,000 bonus points.</p>
+                                <ul class="text-muted ps-3 mb-0">
+                                    <li>5X points on eligible eats & drinks</li>
+                                    <li>3X points on select streaming subscriptions</li>
+                                    <li>2X points on travel & transit</li>
+                                </ul>
+                            </div>
+                            <button class="btn btn-amex-primary w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#cardModal3">View Full Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Green -->
+                    <div class="col-md-6 col-lg-3 card-item" data-category="everyday" data-fee="mid">
+                        <div class="card-detail-box d-flex flex-column">
+                            <img src="image_generation_content/194585129932422572" alt="Green Card" class="img-fluid rounded-3 mb-3 shadow-sm">
+                            <span class="perk-badge me-auto mb-2" style="background-color: #D4EDDA; color: #155724;">Eco Travel</span>
+                            <h4 class="fw-bold mb-1">American Express® Green</h4>
+                            <p class="text-muted small mb-3">Annual Fee: <strong>$150</strong></p>
+
+                            <hr />
+                            <div class="mb-3 flex-grow-1 small">
+                                <p class="mb-2"><strong>Welcome Offer:</strong> Earn 40,000 Membership Rewards® points.</p>
+                                <ul class="text-muted ps-3 mb-0">
+                                    <li>3X points on travel & transit</li>
+                                    <li>$189 CLEAR® Plus Credit</li>
+                                    <li>Lounge access credits</li>
+                                </ul>
+                            </div>
+                            <button class="btn btn-amex-primary w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#cardModal4">View Full Details</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Features & Perks Section -->
+        <section id="benefits" class="py-5 bg-light">
+            <div class="container py-4">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold text-dark">Unrivaled Membership Benefits</h2>
+                    <p class="text-muted">Explore world-class rewards, protection, and premium access.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="p-4 bg-white rounded-3 shadow-sm h-100 position-relative z-10">
+                            <div class="feature-icon-circle"><i class="bi bi-award"></i></div>
+                            <h4 class="fw-bold mb-2 text-dark">Points Multipliers</h4>
+                            <p class="text-muted">Maximize rewards in categories like dining, groceries, flights, and streaming subscriptions with high point accelerators.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 bg-white rounded-3 shadow-sm h-100 position-relative z-10">
+                            <div class="feature-icon-circle"><i class="bi bi-shield-check"></i></div>
+                            <h4 class="fw-bold mb-2 text-dark">Security & Protection</h4>
+                            <p class="text-muted">Benefit from 24/7 fraud protection, purchase insurance, extended warranty, and premium car rental loss/damage insurance.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 bg-white rounded-3 shadow-sm h-100 position-relative z-10">
+                            <div class="feature-icon-circle"><i class="bi bi-airplane"></i></div>
+                            <h4 class="fw-bold mb-2 text-dark">Global Travel Access</h4>
+                            <p class="text-muted">Enjoy access to exclusive airport lounges, fine hotels and resorts, statement credits, and premium booking tools.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modals for Card Details (Regenerated Images) -->
+    <!-- Platinum Modal -->
+    <div class="modal fade" id="cardModal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">The Platinum Card® Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-5 text-center mb-3 mb-md-0">
+                            <img src="image_generation_content/3739658105755018611" alt="Platinum Card" class="img-fluid rounded-3 shadow">
+                        </div>
+                        <div class="col-md-7">
+                            <h4 class="fw-bold text-dark">Luxury Travel Leader</h4>
+                            <p class="text-muted">Unlock unparalleled global access, comprehensive statement credits, and premium concierge service.</p>
+                            <h6 class="fw-bold text-dark">Key Benefits:</h6>
+                            <ul>
+                                <li>$200 Annual Hotel Credit</li>
+                                <li>$240 Digital Entertainment Credit</li>
+                                <li>Complimentary Centurion Lounge access</li>
+                                <li>Uber Cash savings up to $200/yr</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                                <span class="fs-5 fw-bold text-dark">Annual Fee: $695</span>
+                                <a href="#" class="btn btn-amex-primary">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gold Modal -->
+    <div class="modal fade" id="cardModal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Amex® Gold Card Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-5 text-center mb-3 mb-md-0">
+                            <img src="image_generation_content/894957375252627428" alt="Gold Card" class="img-fluid rounded-3 shadow">
+                        </div>
+                        <div class="col-md-7">
+                            <h4 class="fw-bold text-dark">Dining & Grocery Companion</h4>
+                            <p class="text-muted">Accelerate your points on food purchases with massive multipliers and statement credits.</p>
+                            <h6 class="fw-bold text-dark">Key Benefits:</h6>
+                            <ul>
+                                <li>4X points at Restaurants globally</li>
+                                <li>4X points at U.S. Supermarkets</li>
+                                <li>$120 Annual Dining Credit</li>
+                                <li>$10 Monthly Uber Cash (up to $120/yr)</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                                <span class="fs-5 fw-bold text-dark">Annual Fee: $325</span>
+                                <a href="#" class="btn btn-amex-primary">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cobalt Modal -->
+    <div class="modal fade" id="cardModal3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Amex Cobalt® Card Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-5 text-center mb-3 mb-md-0">
+                            <img src="image_generation_content/11425821125114688837" alt="Cobalt Card" class="img-fluid rounded-3 shadow">
+                        </div>
+                        <div class="col-md-7">
+                            <h4 class="fw-bold text-dark">Modern Digital Spender</h4>
+                            <p class="text-muted">Maximize rewards on daily entertainment, local travel, and the latest digital subscriptions.</p>
+                            <h6 class="fw-bold text-dark">Key Benefits:</h6>
+                            <ul>
+                                <li>5X points on eats & drinks globally</li>
+                                <li>3X points on streaming subscriptions</li>
+                                <li>2X points on travel and transit</li>
+                                <li>Comprehensive mobile device protection</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                                <span class="fs-5 fw-bold text-dark">Annual Fee: $155</span>
+                                <a href="#" class="btn btn-amex-primary">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Green Modal -->
+    <div class="modal fade" id="cardModal4" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">American Express® Green Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-5 text-center mb-3 mb-md-0">
+                            <img src="image_generation_content/194585129932422572" alt="Green Card" class="img-fluid rounded-3 shadow">
+                        </div>
+                        <div class="col-md-7">
+                            <h4 class="fw-bold text-dark">Flexible Everyday Travel</h4>
+                            <p class="text-muted">Earn points across diverse transit and travel categories, plus credits for smoother journeys.</p>
+                            <h6 class="fw-bold text-dark">Key Benefits:</h6>
+                            <ul>
+                                <li>3X points on flights, hotels, and tours</li>
+                                <li>3X points on transit and rideshares</li>
+                                <li>$189 CLEAR Plus credit annually</li>
+                                <li>$100 LoungePass Credit</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                                <span class="fs-5 fw-bold text-dark">Annual Fee: $150</span>
+                                <a href="#" class="btn btn-amex-primary">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4 mb-4">
+                <div class="col-md-3">
+                    <h6 class="text-white fw-bold mb-3">Products & Services</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Credit Cards</a></li>
+                        <li><a href="#">Business Cards</a></li>
+                        <li><a href="#">Corporate Cards</a></li>
+                        <li><a href="#">Savings Accounts</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="text-white fw-bold mb-3">Travel & Rewards</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Membership Rewards®</a></li>
+                        <li><a href="#">Book Flights & Hotels</a></li>
+                        <li><a href="#">Centurion Lounges</a></li>
+                        <li><a href="#">Fine Hotels + Resorts</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="text-white fw-bold mb-3">Account & Help</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Manage Account</a></li>
+                        <li><a href="#">Pay Bill</a></li>
+                        <li><a href="#">Customer Service</a></li>
+                        <li><a href="#">Security Center</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="text-white fw-bold mb-3">About Amex</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Investor Relations</a></li>
+                        <li><a href="#">Newsroom</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary" />
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-2">
+                <p class="mb-0">&copy; @DateTime.Now.Year American Express Company. All rights reserved.</p>
+                <div class="d-flex gap-3 mt-2 mt-sm-0">
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Center</a>
+                    <a href="#">Digital Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+            // Vanilla JavaScript filtering
+            function filterCards() {
+                const category = document.getElementById('categorySelect').value;
+                const fee = document.getElementById('feeSelect').value;
+                const items = document.querySelectorAll('.card-item');
+
+                items.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    const itemFee = item.getAttribute('data-fee');
+
+                    const matchesCategory = (category === 'all' || itemCategory === category);
+                    const matchesFee = (fee === 'all' || itemFee === fee);
+
+                    if (matchesCategory && matchesFee) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            }
+    </script>
+</body>
+</html>
